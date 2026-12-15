@@ -14,7 +14,7 @@
   .bw-quadrant .bw-main,
   .bw-quadrant .bw-ranking,
   .bw-quadrant .bw-details {
-    gap: 3px; 
+    gap: 3px;
   }
 
   .bw-quadrant .bw-hero {
@@ -27,10 +27,6 @@
     width: 52px;
     height: 48px;
     object-fit: contain;
-  }
-
-  .bw-quadrant .bw-name {
-    -webkit-line-clamp: 2;
   }
 
   .bw-quadrant .bw-scientific,
@@ -66,56 +62,63 @@
     display: none;
   }
 
-  /* Vijf soorten op een voldoende breed X-quadrant. */
+  /* OG portret: vijf soorten. */
+  @container bwpanel (max-width: 449px) and (min-height: 250px) {
+    .bw-quadrant .bw-ranking {
+      display: flex;
+    }
+
+    .bw-quadrant .bw-row.bw-after3 {
+      display: grid;
+    }
+  }
+
+  /* X landschap: vijf soorten. */
   @container bwpanel (min-width: 450px) and (min-height: 300px) {
+    .bw-quadrant .bw-ranking {
+      display: flex;
+    }
+
     .bw-quadrant .bw-row.bw-after3 {
       display: grid;
     }
   }
 
-  /* Hoog, smal X-quadrant in portret. */
+  /* X portret: grotere foto, zekerheid en zeven soorten. */
   @container bwpanel (max-width: 449px) and (min-height: 410px) {
-    .bw-quadrant .bw-row.bw-after3 {
+    .bw-quadrant {
+      gap: 7px;
+    }
+
+    .bw-quadrant .bw-main {
+      gap: 5px;
+    }
+
+    .bw-quadrant .bw-hero {
+      grid-template-columns: 85px minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .bw-quadrant .bw-photo {
+      width: 85px;
+      height: 85px;
+    }
+
+    .bw-quadrant .bw-confidence {
+      display: block;
+    }
+
+    .bw-quadrant .bw-totals {
+      padding-top: 5px;
+    }
+
+    .bw-quadrant .bw-row.bw-after3,
+    .bw-quadrant .bw-row.bw-after5 {
       display: grid;
     }
 
-    .bw-quadrant .bw-species {
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-      white-space: normal;
+    .bw-quadrant .bw-row.bw-after7 {
+      display: none;
     }
   }
-  /* Alleen hoge, smalle quadranten, zoals X portret. */
-@container bwpanel (max-width: 449px) and (min-height: 410px) {
-  .bw-quadrant {
-    gap: 9px;
-  }
-
-  .bw-quadrant .bw-main {
-    gap: 6px;
-  }
-
-  .bw-quadrant .bw-hero {
-    grid-template-columns: 85px minmax(0, 1fr);
-    gap: 10px;
-  }
-
-  .bw-quadrant .bw-photo {
-    width: 85px;
-    height: 85px;
-  }
-
-  .bw-quadrant .bw-confidence {
-    display: block;
-  }
-
-  .bw-quadrant .bw-totals {
-    padding-top: 6px;
-  }
-
-  .bw-quadrant .bw-row {
-    padding: 3px 0;
-  }
-}
 </style>
