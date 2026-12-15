@@ -732,7 +732,10 @@
                 {% endif %}
 
                 <div class="bw-species-info">
-                  <span class="title title--small lg:title--base bw-species" data-clamp="2">
+                  <span
+  class="title title--small {% if view == 'full' %}lg:title--large lg:portrait:title--base{% else %}lg:title--base{% endif %} bw-species"
+  data-clamp="2"
+>
                     {{ bird.commonName | escape }}
                   </span>
 
