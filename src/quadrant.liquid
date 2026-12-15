@@ -62,13 +62,59 @@
     display: none;
   }
 
-  /* OG portret: vijf soorten. */
-  @container bwpanel (max-width: 449px) and (min-height: 250px) {
+  /* OG landschap: compacte vogelkaart en top 3. */
+  @container bwpanel (max-width: 449px) and (max-height: 249px) {
+    .bw-quadrant {
+      gap: 3px;
+    }
+
+    .bw-quadrant .bw-main,
+    .bw-quadrant .bw-details {
+      gap: 2px;
+    }
+
+    .bw-quadrant .bw-hero {
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: 7px;
+    }
+
+    .bw-quadrant .bw-photo {
+      width: 36px;
+      height: 36px;
+    }
+
+    .bw-quadrant .bw-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bw-quadrant .bw-totals {
+      padding-top: 2px;
+    }
+
+    .bw-quadrant .bw-ranking {
+      display: flex;
+      gap: 1px;
+    }
+
+    .bw-quadrant .bw-row {
+      padding: 0;
+    }
+
+    .bw-quadrant .bw-row:nth-child(n+4) {
+      display: none;
+    }
+  }
+
+  /* OG portret: zeven soorten. */
+  @container bwpanel (max-width: 449px) and (min-height: 250px) and (max-height: 409px) {
     .bw-quadrant .bw-ranking {
       display: flex;
     }
 
-    .bw-quadrant .bw-row.bw-after3 {
+    .bw-quadrant .bw-row.bw-after3,
+    .bw-quadrant .bw-row.bw-after5 {
       display: grid;
     }
   }
@@ -112,6 +158,10 @@
       padding-top: 5px;
     }
 
+    .bw-quadrant .bw-ranking {
+      display: flex;
+    }
+
     .bw-quadrant .bw-row.bw-after3,
     .bw-quadrant .bw-row.bw-after5 {
       display: grid;
@@ -121,55 +171,4 @@
       display: none;
     }
   }
-  /* OG portret: zeven soorten. */
-@container bwpanel (max-width: 449px) and (min-height: 250px) and (max-height: 409px) {
-  .bw-quadrant .bw-row.bw-after5 {
-    display: grid;
-  }
-  /* OG landschap: compacte vogelkaart en top 3. */
-@container bwpanel (max-width: 449px) and (max-height: 249px) {
-  .bw-quadrant {
-    gap: 3px;
-  }
-
-  .bw-quadrant .bw-main,
-  .bw-quadrant .bw-details {
-    gap: 2px;
-  }
-
-  .bw-quadrant .bw-hero {
-    grid-template-columns: 36px minmax(0, 1fr);
-    gap: 7px;
-  }
-
-  .bw-quadrant .bw-photo {
-    width: 36px;
-    height: 36px;
-  }
-
-  .bw-quadrant .bw-name {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .bw-quadrant .bw-totals {
-    padding-top: 2px;
-  }
-
-  .bw-quadrant .bw-ranking {
-    display: flex;
-    gap: 1px;
-  }
-
-  .bw-quadrant .bw-row {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 6px;
-    padding: 0;
-  }
-
-  .bw-quadrant .bw-row:nth-child(n+4) {
-    display: none;
-  }
-}
-}</style>
+</style>
