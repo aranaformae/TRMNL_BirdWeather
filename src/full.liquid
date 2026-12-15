@@ -5,3 +5,41 @@
   stats_data: IDX_2,
   view: 'full'
 %}
+
+<style>
+  /* Alleen Full X landschap. */
+  @container bwpanel (min-width: 950px) and (min-height: 500px) {
+    .bw-full {
+      align-items: stretch;
+    }
+
+    .bw-full .bw-main {
+      height: 100%;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bw-full .bw-photo {
+      width: 100%;
+      height: clamp(170px, 30cqh, 220px);
+      object-fit: contain;
+    }
+
+    .bw-full .bw-details {
+      gap: 7px;
+    }
+
+    .bw-full .bw-totals {
+      padding-top: 10px;
+    }
+
+    .bw-full .bw-recent {
+      gap: 8px;
+      padding-top: 10px;
+    }
+
+    .bw-full .bw-recent-list {
+      gap: 7px;
+    }
+  }
+</style>
