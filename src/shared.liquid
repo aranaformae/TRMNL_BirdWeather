@@ -69,12 +69,6 @@
   {% assign number_classes = 'value value--xxsmall lg:value--xsmall' %}
 {% endif %}
 
-{% assign label_classes = 'label label--small lg:label--base' %}
-{% assign description_classes = 'description lg:description--large' %}
-{% assign count_classes = 'label label--base lg:label--large' %}
-{% assign note_classes = 'description' %}
-{% assign latin_classes = 'description' %}
-
 <style>
   /* Centrale basis. Tekstgroottes komen uit het Framework. */
   .bw-layout {
@@ -568,7 +562,6 @@
     .bw-quadrant .bw-confidence { display: block; }
     .bw-quadrant .bw-totals { padding-top: 5px; }
   }
-
   /* TRMNL Frame: dezelfde gegevens, meer leesruimte en grotere Framework-rollen. */
   .screen--frame .bw-board {
     gap: 24px;
@@ -681,37 +674,30 @@
     grid-template-rows: repeat(10, minmax(0, 1fr));
   }
 
-  /* Frame-typografie via Framework-klassen, onafhankelijk van accountmetadata. */
-  .bw-role { min-width: 0; }
-  .bw-frame { display: none; }
-  .screen--frame .bw-normal { display: none; }
-  .screen--frame .bw-frame { display: block; }
+
+  .bw-default-output { display: contents; }
+  .bw-frame-output { display: none; }
+  .screen--frame .bw-default-output { display: none; }
+  .screen--frame .bw-frame-output { display: contents; }
   .screen--frame .bw-board { align-items: stretch; }
-  .screen--frame .bw-main,
-  .screen--frame .bw-ranking { width: 100%; }
+  .screen--frame .bw-main, .screen--frame .bw-ranking { width: 100%; }
   .screen--frame .bw-horizontal .bw-row { padding: 2px 0; }
-  .screen--frame.screen--portrait .bw-full .bw-main {
-    height: auto;
-    justify-content: flex-start;
-  }
+  .screen--frame.screen--portrait .bw-full .bw-main { height: auto; justify-content: flex-start; }
   .screen--frame .bw-full .bw-ranking { flex: 1; min-height: 0; }
-  .screen--frame .bw-full .bw-list {
-    flex: 1;
-    display: grid;
-    grid-template-rows: repeat(10, minmax(0, 1fr));
-  }
+  .screen--frame .bw-full .bw-list { flex: 1; display: grid; grid-template-rows: repeat(10, minmax(0, 1fr)); }
+  .screen--frame .bw-vertical .bw-note { display: none; }
+  .screen--frame:not(.screen--portrait) .bw-vertical .bw-photo { height: 160px; }
 </style>
 
+<div class="bw-default-output">
 <div class="layout bw-layout">
   <div class="bw-stage">
     {% if latest_data.success == true and species_data.success == true and stats_data.success == true %}
       <div class="bw-board {{ panel_class | escape }}">
         <div class="bw-main">
-          <span class="bw-role "><span class="{{ label_classes }} bw-normal">
+          <span class="label label--small lg:label--base">
             {% render 'bw_text', language: language, key: 'last' %}
-          </span><span class="label label--xlarge bw-frame">
-            {% render 'bw_text', language: language, key: 'last' %}
-          </span></span>
+          </span>
 
           {% if last %}
             {% assign photo = last.species.imageUrl | default: last.species.thumbnailUrl %}
@@ -728,102 +714,72 @@
               {% endif %}
 
               <div class="bw-details">
-                <span class="bw-role bw-name"><span class="{{ name_classes }} bw-normal" data-clamp="2">
+                <span class="{{ name_classes }} bw-name" data-clamp="2">
                   {{ last.species.commonName | escape }}
-                </span><span class="title title--xxlarge bw-frame" data-clamp="2">
-                  {{ last.species.commonName | escape }}
-                </span></span>
+                </span>
 
-                <span class="bw-role bw-scientific"><span class="{{ description_classes }} bw-normal">
+                <span class="description lg:description--large bw-scientific">
                   {{ last.species.scientificName | escape }}
-                </span><span class="description description--xlarge bw-frame">
-                  {{ last.species.scientificName | escape }}
-                </span></span>
+                </span>
 
-                <span class="bw-role "><span class="{{ label_classes }} bw-normal">
+                <span class="label label--small lg:label--base">
                   {{ last.timestamp | date: "%d-%m %H:%M %z" }}
-                </span><span class="label label--xlarge bw-frame">
-                  {{ last.timestamp | date: "%d-%m %H:%M %z" }}
-                </span></span>
+                </span>
 
                 {% if last.confidence != nil %}
-                  <span class="bw-role bw-confidence"><span class="{{ label_classes }} bw-normal">
+                  <span class="label label--small lg:label--base bw-confidence">
                     {% render 'bw_text', language: language, key: 'confidence' %}:
                     {{ last.confidence | times: 100 | round }}%
-                  </span><span class="label label--xlarge bw-frame">
-                    {% render 'bw_text', language: language, key: 'confidence' %}:
-                    {{ last.confidence | times: 100 | round }}%
-                  </span></span>
+                  </span>
                 {% endif %}
               </div>
             </div>
           {% else %}
-            <span class="bw-role "><span class="{{ description_classes }} bw-normal">
+            <span class="description lg:description--large">
               {% render 'bw_text', language: language, key: 'empty' %}
-            </span><span class="description description--xlarge bw-frame">
-              {% render 'bw_text', language: language, key: 'empty' %}
-            </span></span>
+            </span>
           {% endif %}
 
           <div class="bw-totals">
             <div class="bw-total">
-              <span class="bw-role "><span class="{{ number_classes }} bw-normal">{{ stats_data.species }}</span><span class="value value--large bw-frame">{{ stats_data.species }}</span></span>
-              <span class="bw-role "><span class="{{ label_classes }} bw-normal">
+              <span class="{{ number_classes }}">{{ stats_data.species }}</span>
+              <span class="label label--small lg:label--base">
                 {% render 'bw_text', language: language, key: 'species' %}
                 · {{ period_label | escape }}
-              </span><span class="label label--xlarge bw-frame">
-                {% render 'bw_text', language: language, key: 'species' %}
-                · {{ period_label | escape }}
-              </span></span>
+              </span>
             </div>
 
             <div class="bw-total">
-              <span class="bw-role "><span class="{{ number_classes }} bw-normal">{{ stats_data.detections }}</span><span class="value value--large bw-frame">{{ stats_data.detections }}</span></span>
-              <span class="bw-role "><span class="{{ label_classes }} bw-normal">
+              <span class="{{ number_classes }}">{{ stats_data.detections }}</span>
+              <span class="label label--small lg:label--base">
                 {% render 'bw_text', language: language, key: 'detections' %}
                 · {{ period_label | escape }}
-              </span><span class="label label--xlarge bw-frame">
-                {% render 'bw_text', language: language, key: 'detections' %}
-                · {{ period_label | escape }}
-              </span></span>
+              </span>
             </div>
           </div>
 
           <div class="bw-recent">
-            <span class="bw-role "><span class="{{ label_classes }} bw-normal">
+            <span class="label label--small lg:label--base">
               {% render 'bw_text', language: language, key: 'recent' %} ·
               {% render 'bw_text', language: language, key: 'confidence' %}
-            </span><span class="label label--xlarge bw-frame">
-              {% render 'bw_text', language: language, key: 'recent' %} ·
-              {% render 'bw_text', language: language, key: 'confidence' %}
-            </span></span>
+            </span>
 
             <div class="bw-recent-list">
               {% for detection in latest_data.detections limit: 4 %}
                 <div class="bw-recent-row">
-                  <span class="bw-role "><span class="{{ label_classes }} bw-normal">
+                  <span class="label label--small lg:label--base">
                     {{ detection.timestamp | date: "%H:%M" }}
-                  </span><span class="label label--xlarge bw-frame">
-                    {{ detection.timestamp | date: "%H:%M" }}
-                  </span></span>
-                  <span class="bw-role bw-recent-name"><span class="{{ label_classes }} bw-normal">
+                  </span>
+                  <span class="label label--small lg:label--base bw-recent-name">
                     {{ detection.species.commonName | escape }}
-                  </span><span class="label label--xlarge bw-frame">
-                    {{ detection.species.commonName | escape }}
-                  </span></span>
-                  <span class="bw-role bw-recent-confidence"><span class="{{ label_classes }} bw-normal">
+                  </span>
+                  <span class="label label--small lg:label--base bw-recent-confidence">
                     {% if detection.confidence != nil %}
                       {{ detection.confidence | times: 100 | round }}%
                     {% else %}
                       —
                     {% endif %}
-                  </span><span class="label label--xlarge bw-frame">
-                    {% if detection.confidence != nil %}
-                      {{ detection.confidence | times: 100 | round }}%
-                    {% else %}
-                      —
-                    {% endif %}
-                  </span></span>
+                  </span>
                 </div>
               {% endfor %}
             </div>
@@ -831,13 +787,10 @@
         </div>
 
         <div class="bw-ranking">
-          <span class="bw-role "><span class="{{ label_classes }} bw-normal">
+          <span class="label label--small lg:label--base">
             {% render 'bw_text', language: language, key: 'top' %}
             · {{ period_label | escape }}
-          </span><span class="label label--xlarge bw-frame">
-            {% render 'bw_text', language: language, key: 'top' %}
-            · {{ period_label | escape }}
-          </span></span>
+          </span>
 
           <div class="bw-list">
             {% for bird in species_data.species limit: 10 %}
@@ -855,11 +808,9 @@
               {% assign thumb = bird.thumbnailUrl | default: bird.imageUrl %}
 
               <div class="bw-row {% if forloop.index > 7 %}bw-after7{% elsif forloop.index > 5 %}bw-after5{% elsif forloop.index > 3 %}bw-after3{% endif %}">
-                <span class="bw-role "><span class="{{ label_classes }} bw-normal">
+                <span class="label label--small lg:label--base">
                   {{ forloop.index }}
-                </span><span class="label label--xlarge bw-frame">
-                  {{ forloop.index }}
-                </span></span>
+                </span>
 
                 {% if thumb != blank %}
                   <img
@@ -872,54 +823,238 @@
                 {% endif %}
 
                 <div class="bw-species-info">
-                  <span class="bw-role bw-species"><span class="{{ species_classes }} bw-normal" data-clamp="2">
+                  <span class="{{ species_classes }} bw-species" data-clamp="2">
                     {{ bird.commonName | escape }}
-                  </span><span class="title title--large bw-frame" data-clamp="2">
-                    {{ bird.commonName | escape }}
-                  </span></span>
-                  <span class="bw-role bw-latin"><span class="{{ latin_classes }} bw-normal">
+                  </span>
+                  <span class="description bw-latin">
                     {{ bird.scientificName | escape }}
-                  </span><span class="description description--large bw-frame">
-                    {{ bird.scientificName | escape }}
-                  </span></span>
+                  </span>
                   <div class="bw-bar" style="width: {{ bar }}%;"></div>
                 </div>
 
                 <div class="bw-count">
-                  <span class="bw-role "><span class="{{ count_classes }} bw-normal">
+                  <span class="label label--base lg:label--large">
                     {{ count }}×
-                  </span><span class="label label--xxlarge bw-frame">
-                    {{ count }}×
-                  </span></span>
-                  <span class="bw-role bw-share"><span class="{{ label_classes }} bw-normal">
+                  </span>
+                  <span class="label label--small lg:label--base bw-share">
                     {{ share }}%
-                  </span><span class="label label--xlarge bw-frame">
-                    {{ share }}%
-                  </span></span>
+                  </span>
                 </div>
               </div>
             {% else %}
-              <span class="bw-role "><span class="{{ description_classes }} bw-normal">
+              <span class="description lg:description--large">
                 {% render 'bw_text', language: language, key: 'empty_period' %}
-              </span><span class="description description--xlarge bw-frame">
-                {% render 'bw_text', language: language, key: 'empty_period' %}
-              </span></span>
+              </span>
             {% endfor %}
           </div>
 
-          <span class="bw-role bw-note"><span class="{{ note_classes }} bw-normal">
+          <span class="description bw-note">
             {% render 'bw_text', language: language, key: 'count_note' %}
-          </span><span class="description description--large bw-frame">
-            {% render 'bw_text', language: language, key: 'count_note' %}
-          </span></span>
+          </span>
         </div>
       </div>
     {% else %}
-      <span class="bw-role "><span class="{{ description_classes }} bw-normal">
+      <span class="description lg:description--large">
         {% render 'bw_text', language: language, key: 'error' %}
-      </span><span class="description description--xlarge bw-frame">
+      </span>
+    {% endif %}
+  </div>
+</div>
+
+<div class="title_bar">
+  <span class="title bw-footer-name">
+    BirdWeather{% if view == 'full' or view == 'horizontal' %} · {{ settings.station_name | escape }}{% endif %}
+  </span>
+  <span class="instance">{{ period_label | escape }}</span>
+</div>
+</div>
+<div class="bw-frame-output">
+{% render 'bw_frame_screen', trmnl: trmnl, latest_data: latest_data, species_data: species_data, stats_data: stats_data, view: view %}
+</div>
+{% endtemplate %}
+
+{% template bw_frame_screen %}
+{% assign settings = trmnl.plugin_settings.custom_fields_values %}
+{% assign language = settings.bird_language | default: 'nl' %}
+{% assign period_key = settings.period | default: 'day' %}
+{% assign last = latest_data.detections | first %}
+{% assign total = stats_data.detections | plus: 0 %}
+{% assign leader = species_data.species | first %}
+{% assign maximum = leader.detections.total | plus: 0 %}
+{% capture period_label %}{% render 'bw_text', language: language, key: period_key %}{% endcapture %}
+{% assign period_label = period_label | strip %}
+{% capture panel_class %}bw-{{ view }}{% endcapture %}
+{% assign panel_class = panel_class | strip %}
+{% assign name_classes = 'title title--xxlarge' %}
+{% assign number_classes = 'value value--large' %}
+{% assign species_classes = 'title title--large' %}
+<div class="layout bw-layout">
+  <div class="bw-stage">
+    {% if latest_data.success == true and species_data.success == true and stats_data.success == true %}
+      <div class="bw-board {{ panel_class | escape }}">
+        <div class="bw-main">
+          <span class="label label--xlarge">
+            {% render 'bw_text', language: language, key: 'last' %}
+          </span>
+
+          {% if last %}
+            {% assign photo = last.species.imageUrl | default: last.species.thumbnailUrl %}
+
+            <div class="bw-hero">
+              {% if photo != blank %}
+                <img
+                  src="{{ photo | escape }}"
+                  alt="{{ last.species.commonName | escape }}"
+                  class="image image-dither bw-photo"
+                >
+              {% else %}
+                <span></span>
+              {% endif %}
+
+              <div class="bw-details">
+                <span class="{{ name_classes }} bw-name" data-clamp="2">
+                  {{ last.species.commonName | escape }}
+                </span>
+
+                <span class="description description--xlarge bw-scientific">
+                  {{ last.species.scientificName | escape }}
+                </span>
+
+                <span class="label label--xlarge">
+                  {{ last.timestamp | date: "%d-%m %H:%M %z" }}
+                </span>
+
+                {% if last.confidence != nil %}
+                  <span class="label label--xlarge bw-confidence">
+                    {% render 'bw_text', language: language, key: 'confidence' %}:
+                    {{ last.confidence | times: 100 | round }}%
+                  </span>
+                {% endif %}
+              </div>
+            </div>
+          {% else %}
+            <span class="description description--xlarge">
+              {% render 'bw_text', language: language, key: 'empty' %}
+            </span>
+          {% endif %}
+
+          <div class="bw-totals">
+            <div class="bw-total">
+              <span class="{{ number_classes }}">{{ stats_data.species }}</span>
+              <span class="label label--xlarge">
+                {% render 'bw_text', language: language, key: 'species' %}
+                · {{ period_label | escape }}
+              </span>
+            </div>
+
+            <div class="bw-total">
+              <span class="{{ number_classes }}">{{ stats_data.detections }}</span>
+              <span class="label label--xlarge">
+                {% render 'bw_text', language: language, key: 'detections' %}
+                · {{ period_label | escape }}
+              </span>
+            </div>
+          </div>
+
+          <div class="bw-recent">
+            <span class="label label--xlarge">
+              {% render 'bw_text', language: language, key: 'recent' %} ·
+              {% render 'bw_text', language: language, key: 'confidence' %}
+            </span>
+
+            <div class="bw-recent-list">
+              {% for detection in latest_data.detections limit: 4 %}
+                <div class="bw-recent-row">
+                  <span class="label label--xlarge">
+                    {{ detection.timestamp | date: "%H:%M" }}
+                  </span>
+                  <span class="label label--xlarge bw-recent-name">
+                    {{ detection.species.commonName | escape }}
+                  </span>
+                  <span class="label label--xlarge bw-recent-confidence">
+                    {% if detection.confidence != nil %}
+                      {{ detection.confidence | times: 100 | round }}%
+                    {% else %}
+                      —
+                    {% endif %}
+                  </span>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <div class="bw-ranking">
+          <span class="label label--xlarge">
+            {% render 'bw_text', language: language, key: 'top' %}
+            · {{ period_label | escape }}
+          </span>
+
+          <div class="bw-list">
+            {% for bird in species_data.species limit: 10 %}
+              {% assign count = bird.detections.total | plus: 0 %}
+              {% assign share = 0 %}
+              {% assign bar = 0 %}
+
+              {% if total > 0 %}
+                {% assign share = count | times: 100.0 | divided_by: total | round: 1 %}
+              {% endif %}
+              {% if maximum > 0 %}
+                {% assign bar = count | times: 100.0 | divided_by: maximum | round %}
+              {% endif %}
+
+              {% assign thumb = bird.thumbnailUrl | default: bird.imageUrl %}
+
+              <div class="bw-row {% if forloop.index > 7 %}bw-after7{% elsif forloop.index > 5 %}bw-after5{% elsif forloop.index > 3 %}bw-after3{% endif %}">
+                <span class="label label--xlarge">
+                  {{ forloop.index }}
+                </span>
+
+                {% if thumb != blank %}
+                  <img
+                    src="{{ thumb | escape }}"
+                    alt="{{ bird.commonName | escape }}"
+                    class="image image-dither bw-thumb"
+                  >
+                {% else %}
+                  <span class="bw-thumb"></span>
+                {% endif %}
+
+                <div class="bw-species-info">
+                  <span class="{{ species_classes }} bw-species" data-clamp="2">
+                    {{ bird.commonName | escape }}
+                  </span>
+                  <span class="description description--large bw-latin">
+                    {{ bird.scientificName | escape }}
+                  </span>
+                  <div class="bw-bar" style="width: {{ bar }}%;"></div>
+                </div>
+
+                <div class="bw-count">
+                  <span class="label label--xxlarge">
+                    {{ count }}×
+                  </span>
+                  <span class="label label--xlarge bw-share">
+                    {{ share }}%
+                  </span>
+                </div>
+              </div>
+            {% else %}
+              <span class="description description--xlarge">
+                {% render 'bw_text', language: language, key: 'empty_period' %}
+              </span>
+            {% endfor %}
+          </div>
+
+          <span class="description description--large bw-note">
+            {% render 'bw_text', language: language, key: 'count_note' %}
+          </span>
+        </div>
+      </div>
+    {% else %}
+      <span class="description description--xlarge">
         {% render 'bw_text', language: language, key: 'error' %}
-      </span></span>
+      </span>
     {% endif %}
   </div>
 </div>
