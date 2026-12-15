@@ -7,7 +7,7 @@
 %}
 
 <style>
-  /* Half horizontal OG portret: vijf soorten. */
+  /* Half horizontal OG portret: zeven soorten. */
   @container bwpanel (max-width: 599px) and (min-height: 250px) and (max-height: 409px) {
     .bw-horizontal {
       gap: 7px;
@@ -22,14 +22,14 @@
       display: flex;
     }
 
-    .bw-horizontal .bw-row.bw-after3 {
-      display: grid;
-    }
+    .bw-horizontal .bw-row.bw-after3,
+.bw-horizontal .bw-row.bw-after5 {
+  display: grid;
+}
 
-    .bw-horizontal .bw-row.bw-after5,
-    .bw-horizontal .bw-row.bw-after7 {
-      display: none;
-    }
+.bw-horizontal .bw-row.bw-after7 {
+  display: none;
+}
 
     .bw-horizontal .bw-row {
       grid-template-columns: auto minmax(0, 1fr) auto;
