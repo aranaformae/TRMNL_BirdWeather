@@ -5,3 +5,30 @@
   stats_data: IDX_2,
   view: 'horizontal'
 %}
+
+<style>
+  /* Half horizontal X landschap: alle tien soorten. */
+  @container bwpanel (min-width: 950px) and (min-height: 280px) and (max-height: 400px) {
+    .bw-horizontal .bw-ranking {
+      gap: 4px;
+    }
+
+    .bw-horizontal .bw-row.bw-after3,
+    .bw-horizontal .bw-row.bw-after5,
+    .bw-horizontal .bw-row.bw-after7 {
+      display: grid;
+    }
+
+    .bw-horizontal .bw-row {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 8px;
+      padding: 0;
+    }
+
+    .bw-horizontal .bw-share,
+    .bw-horizontal .bw-latin,
+    .bw-horizontal .bw-note {
+      display: none;
+    }
+  }
+</style>
